@@ -1,0 +1,334 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.8;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: #111;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #FFB300;
+}
+
+/* Custom Language Selector + Form Dropdowns */
+select {
+  background: #111;
+  color: #fff;
+  border: 2px solid #FFB300;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+select:hover, 
+select:focus {
+  box-shadow: 0 0 12px #FFB300;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB300;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffcc4d;
+}
+
+/* Layout */
+.home-container {
+  display: flex;
+  padding: 2rem;
+  gap: 2rem;
+}
+.chat-section {
+  flex: 2;
+  background: #111;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 70vh;   /* fixed height so input stays bottom */
+}
+.quick-actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.card {
+  background: #111;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.card:hover {
+  box-shadow: 0 0 10px #FFB300;
+}
+
+/* Chat Window */
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;   /* normal flow top → bottom */
+  gap: 10px;
+}
+.user-message, .bot-message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 70%;
+  animation: fadeInUp 0.5s ease;
+}
+.user-message {
+  align-self: flex-end;
+  background: #FFB300;
+  color: #000;
+}
+.bot-message {
+  align-self: flex-start;
+  background: #222;
+  border: 1px solid #FFB300;
+}
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Chat Input (sticks at bottom) */
+.chat-input {
+  display: flex;
+  margin-top: auto;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 5px 0 0 5px;
+}
+.chat-input button {
+  border-radius: 0 5px 5px 0;
+}
+
+/* Buttons */
+button {
+  background: #FFB300;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+button:hover {
+  box-shadow: 0 0 15px #FFB300;
+  transform: scale(1.05);
+}
+button:active {
+  transform: scale(0.95);
+}
+.animated-btn {
+  position: relative;
+  overflow: hidden;
+}
+.animated-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 179, 0, 0.3);
+  transition: all 0.5s;
+}
+.animated-btn:hover::after {
+  left: 0;
+}
+
+/* Eligibility Form */
+.eligibility-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;    
+  justify-content: center;
+  min-height: 80vh;
+  padding: 2rem;
+  text-align: center;
+}
+.eligibility-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.eligibility-container input {
+  padding: 12px;
+  border: 2px solid #FFB300;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+.eligibility-container input:focus {
+  box-shadow: 0 0 15px #FFB300;
+  outline: none;
+}
+
+/* Styled Select Boxes */
+.styled-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #111;
+  color: #fff;
+  border: 2px solid #FFB300;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  width: 100%;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.styled-select select:hover,
+.styled-select select:focus {
+  box-shadow: 0 0 15px #FFB300;
+  background: #1a1a1a;
+  outline: none;
+}
+.styled-select {
+  position: relative;
+}
+.styled-select::after {
+  content: "▼";
+  font-size: 0.8rem;
+  color: #FFB300;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Result Section */
+.result {
+  margin-top: 2rem;
+  text-align: center;
+}
+.result button {
+  margin-top: 1rem;
+}
+
+/* Progress Circle */
+.progress-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 8px solid #FFB300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem auto;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Schemes */
+.schemes-heading {
+  text-align: center;
+  color: #FFB300;
+  margin-top: 2rem;
+}
+.scheme-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  padding: 2rem;
+}
+.scheme-card {
+  background: #111;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+.scheme-card:hover {
+  box-shadow: 0 0 15px #FFB300;
+  transform: translateY(-5px);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #111;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Chat History */
+.chat-history {
+  flex: 1;
+  background: #111;
+  border-radius: 10px;
+  padding: 1rem;
+  max-width: 220px;
+  overflow-y: auto;
+}
+.chat-history h3 {
+  color: #FFB300;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.chat-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.chat-history li {
+  background: #222;
+  border: 1px solid #FFB300;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chat-history li:hover {
+  background: #333;
+}
+
+/* Footer Actions */
+.footer-actions {
+  margin-bottom: 0.5rem;
+}
+.footer-actions button {
+  margin: 0 15px;
+  font-size: 1.1rem;   /* larger text */
+  padding: 14px 28px;  /* bigger buttons */
+  border-radius: 10px;
+}

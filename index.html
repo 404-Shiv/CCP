@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NXTSTEP - Smart Gov Scheme Recommender</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">NXTSTEP</div>
+    <select id="languageSelector" aria-label="Language Selector">
+      <option value="en">English</option>
+    </select>
+  </nav>
+
+  <main class="home-container">
+    <!-- Chat History -->
+    <aside class="chat-history" data-aos="fade-right">
+      <h3>Chat History</h3>
+      <ul id="historyList">
+        <li>No chats yet</li>
+      </ul>
+    </aside>
+
+    <!-- Chat -->
+    <section class="chat-section" data-aos="fade-up">
+      <div id="chatWindow" class="chat-window"></div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()" class="animated-btn">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-actions">
+      <button class="animated-btn" onclick="window.location.href='eligibility.html'">Check Eligibility</button>
+      <button class="animated-btn" onclick="startChat()">Start Chat</button>
+    </div>
+    
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+  <script>AOS.init();</script>
+</body>
+</html>
